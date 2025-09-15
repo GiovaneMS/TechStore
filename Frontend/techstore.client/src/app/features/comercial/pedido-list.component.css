@@ -1,0 +1,52 @@
+
+.filter-container {
+    max-width: 300px;
+}
+
+.actions-column {
+    width: 80px;
+    text-align: right;
+}
+
+.btn-action {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    margin: 0 0.25rem;
+    color: var(--grey-primary);
+    transition: color 0.2s;
+}
+
+.btn-action:hover {
+    color: var(--white-primary);
+}
+
+.btn-view:hover {
+    color: var(--blue-primary);
+}
+
+.no-results {
+    padding: 2rem;
+}
+
+/* Badge styles for status */
+.badge {
+    padding: 0.4em 0.6em;
+    font-size: 0.8em;
+    font-weight: 600;
+    border-radius: var(--border-radius);
+    color: #fff;
+}
+
+.badge-criado {
+    background-color: var(--blue-primary);
+}
+
+.badge-pago {
+    background-color: #28a745; /* A green color */
+}
+
+.badge-cancelado {
+    background-color: var(--error-color);
+}

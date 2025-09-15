@@ -1,0 +1,59 @@
+
+<div class="container">
+    <h1 class="mt-3">Novo Pedido</h1>
+
+    <form [formGroup]="pedidoForm" (ngSubmit)="onSubmit()">
+        <div class="card">
+            <div class="card-header">
+                <h2>Dados do Cliente</h2>
+            </div>
+            <div class="form-group">
+                <label for="clienteId" class="form-label">Cliente</label>
+                <select id="clienteId" formControlName="clienteId" class="form-control">
+                    <option [ngValue]="null" disabled>Selecione um cliente...</option>
+                    <option *ngFor="let cliente of clientes$ | async" [ngValue]="cliente.id">{{ cliente.nome }}</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Itens do Pedido</h2>
+            </div>
+            <div formArrayName="itens">
+                <div *ngFor="let item of itens.controls; let i=index" [formGroupName]="i" class="item-row">
+                    <div class="form-group product-field">
+                        <label [for]="'produtoId-' + i" class="form-label">Produto</label>
+                        <select [id]="'produtoId-' + i" formControlName="produtoId" class="form-control">
+                            <option [ngValue]="null" disabled>Selecione...</option>
+                            <option *ngFor="let produto of produtos$ | async" [ngValue]="produto.id">{{ produto.descricao }}</option>
+                        </select>
+                    </div>
+                    <div class="form-group quantity-field">
+                        <label [for]="'quantidade-' + i" class="form-label">Qtd.</label>
+                        <input type="number" [id]="'quantidade-' + i" formControlName="quantidade" class="form-control">
+                    </div>
+                    <div class="form-group discount-field">
+                        <label [for]="'desconto-' + i" class="form-label">Desconto (R$)</label>
+                        <input type="number" [id]="'desconto-' + i" formControlName="desconto" class="form-control">
+                    </div>
+                    <div class="remove-btn-container">
+                        <button type="button" (click)="removeItem(i)" class="btn btn-danger btn-remove-item" title="Remover Item">
+                            <span class="material-symbols-outlined">delete</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <button type="button" (click)="addItem()" class="btn btn-secondary">Adicionar Item</button>
+        </div>
+
+        <div *ngIf="errorMessage" class="alert alert-danger">
+            {{ errorMessage }}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary" [disabled]="pedidoForm.invalid">Criar Pedido</button>
+            <a routerLink="/comercial" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>

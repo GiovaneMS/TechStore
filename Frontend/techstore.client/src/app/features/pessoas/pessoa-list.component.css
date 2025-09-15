@@ -1,0 +1,31 @@
+
+.actions-column {
+    width: 120px;
+    text-align: right;
+}
+
+.btn-action {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    margin: 0 0.25rem;
+    color: var(--grey-primary);
+    transition: color 0.2s;
+}
+
+.btn-action:hover {
+    color: var(--white-primary);
+}
+
+.btn-edit:hover {
+    color: var(--blue-primary);
+}
+
+.btn-delete:hover {
+    color: var(--error-color);
+}
+
+.no-results {
+    padding: 2rem;
+}

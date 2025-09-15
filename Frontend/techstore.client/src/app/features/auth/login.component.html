@@ -1,0 +1,26 @@
+
+<div class="auth-container">
+  <div class="auth-form card">
+    <h2 class="text-center">TechStore</h2>
+    <p class="text-center subtitle">Bem-vindo de volta</p>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" id="email" formControlName="email" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="senha" class="form-label">Senha</label>
+        <input type="password" id="senha" formControlName="senha" class="form-control">
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-danger">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" class="btn btn-primary" [disabled]="loginForm.invalid">Entrar</button>
+    </form>
+    <div class="auth-link">
+      <p>Não tem uma conta? <a routerLink="/registrar">Crie uma agora</a></p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <h1>Pessoas</h1>
+        <a routerLink="/pessoas/novo" class="btn btn-primary">Adicionar Pessoa</a>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <input type="text" [formControl]="searchControl" placeholder="Buscar por nome..." class="form-control">
+        </div>
+
+        <div *ngIf="pessoas$ | async as pessoas; else loading">
+            <table class="table table-hover" *ngIf="pessoas.length > 0; else noPessoas">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>CPF</th>
+                        <th>Email</th>
+                        <th>Telefone</th>
+                        <th class="actions-column">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let pessoa of pessoas">
+                        <td>{{ pessoa.nome }}</td>
+                        <td>{{ pessoa.cpf }}</td>
+                        <td>{{ pessoa.email }}</td>
+                        <td>{{ pessoa.telefone }}</td>
+                        <td>
+                            <a [routerLink]="['/pessoas/editar', pessoa.id]" class="btn-action btn-edit">
+                                <span class="material-symbols-outlined">edit</span>
+                            </a>
+                            <button (click)="deletePessoa(pessoa.id, pessoa.nome)" class="btn-action btn-delete">
+                                <span class="material-symbols-outlined">delete</span>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <ng-template #noPessoas>
+                <p class="text-center no-results">Nenhuma pessoa encontrada.</p>
+            </ng-template>
+        </div>
+
+        <ng-template #loading>
+            <p class="text-center">Carregando...</p>
+        </ng-template>
+    </div>
+</div>

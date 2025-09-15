@@ -1,0 +1,25 @@
+
+<div class="sidebar-container">
+    <div class="sidebar-header">
+        <h2 class="logo">TechStore</h2>
+    </div>
+    <nav class="sidebar-nav">
+        <ul>
+            <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><span class="material-symbols-outlined">home</span> Home</a></li>
+            <li><a routerLink="/pessoas" routerLinkActive="active"><span class="material-symbols-outlined">group</span> Pessoas</a></li>
+            <li><a routerLink="/produtos" routerLinkActive="active"><span class="material-symbols-outlined">inventory_2</span> Produtos</a></li>
+            <li><a routerLink="/comercial" routerLinkActive="active"><span class="material-symbols-outlined">shopping_cart</span> Comercial</a></li>
+            <li><a routerLink="/usuarios" routerLinkActive="active"><span class="material-symbols-outlined">manage_accounts</span> Usuários</a></li>
+        </ul>
+    </nav>
+    <div class="sidebar-footer">
+        <a routerLink="/perfil" class="profile-link">
+            <span class="material-symbols-outlined">person</span>
+            <span>Meu Perfil</span>
+        </a>
+        <a (click)="logout()" class="logout-link">
+            <span class="material-symbols-outlined">logout</span>
+            <span>Sair</span>
+        </a>
+    </div>
+</div>

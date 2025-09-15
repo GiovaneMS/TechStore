@@ -1,0 +1,14 @@
+﻿-- Tabela de Pessoas (Clientes)
+CREATE TABLE PesTab (
+    PesId INT PRIMARY KEY IDENTITY(1,1),
+    PesNom NVARCHAR(200) NOT NULL,
+    PesCPF VARCHAR(11) NOT NULL UNIQUE,
+    PesEmail VARCHAR(255) NOT NULL,
+    PesTel VARCHAR(20),
+    PesDtaCad DATETIME2 NOT NULL DEFAULT GETDATE(),
+    PesDtaEdi DATETIME2,
+    CadUsuId INT NOT NULL,
+    EditUsuId INT,
+    FOREIGN KEY (CadUsuId) REFERENCES UsuTab(UsuId),
+    FOREIGN KEY (EditUsuId) REFERENCES UsuTab(UsuId)
+);

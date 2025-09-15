@@ -1,0 +1,47 @@
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <h1>Produtos</h1>
+        <a routerLink="/produtos/novo" class="btn btn-primary">Adicionar Produto</a>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <input type="text" [formControl]="searchControl" placeholder="Buscar por descrição..." class="form-control">
+        </div>
+
+        <div *ngIf="produtos$ | async as produtos; else loading">
+            <table class="table table-hover" *ngIf="produtos.length > 0; else noProdutos">
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th>Valor</th>
+                        <th class="actions-column">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let produto of produtos">
+                        <td>{{ produto.descricao }}</td>
+                        <td>{{ produto.valor | currency:'BRL' }}</td>
+                        <td>
+                            <a [routerLink]="['/produtos/editar', produto.id]" class="btn-action btn-edit">
+                                <span class="material-symbols-outlined">edit</span>
+                            </a>
+                            <button (click)="deleteProduto(produto.id, produto.descricao)" class="btn-action btn-delete">
+                                <span class="material-symbols-outlined">delete</span>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <ng-template #noProdutos>
+                <p class="text-center no-results">Nenhum produto encontrado.</p>
+            </ng-template>
+        </div>
+
+        <ng-template #loading>
+            <p class="text-center">Carregando...</p>
+        </ng-template>
+    </div>
+</div>

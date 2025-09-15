@@ -1,0 +1,70 @@
+
+<div class="container" *ngIf="pedido$ | async as pedido; else loading">
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <h1>Pedido #{{ pedido.id }}</h1>
+        <a routerLink="/comercial" class="btn btn-secondary">Voltar para a Lista</a>
+    </div>
+
+    <!-- Order Actions -->
+    <div class="card action-bar" *ngIf="pedido.status === 'Criado'">
+        <p>Ações do Pedido:</p>
+        <div>
+            <button class="btn btn-success" (click)="pagarPedido()">Pagar Pedido</button>
+            <button class="btn btn-danger" (click)="cancelarPedido()">Cancelar Pedido</button>
+        </div>
+    </div>
+
+    <!-- Order Details -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Detalhes</h2>
+        </div>
+        <div class="details-grid">
+            <div><strong>Cliente:</strong> {{ pedido.clienteNome }}</div>
+            <div><strong>Data:</strong> {{ pedido.dataCadastro | date:'dd/MM/yyyy HH:mm' }}</div>
+            <div><strong>Status:</strong> <span class="badge" [ngClass]="'badge-' + pedido.status.toLowerCase()">{{ pedido.status }}</span></div>
+            <div><strong>Valor Total:</strong> {{ pedido.valorTotal | currency:'BRL' }}</div>
+            <div *ngIf="pedido.dataPagamento"><strong>Data Pagamento:</strong> {{ pedido.dataPagamento | date:'dd/MM/yyyy HH:mm' }}</div>
+            <div *ngIf="pedido.dataCancelamento"><strong>Data Cancelamento:</strong> {{ pedido.dataCancelamento | date:'dd/MM/yyyy HH:mm' }}</div>
+        </div>
+    </div>
+
+    <!-- Order Items -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Itens do Pedido</h2>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Qtd.</th>
+                    <th>Vlr. Unit.</th>
+                    <th>Desconto</th>
+                    <th>Subtotal</th>
+                    <th *ngIf="pedido.status === 'Criado'" class="actions-column">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of pedido.itens">
+                    <td>{{ item.produtoDescricao }}</td>
+                    <td>{{ item.quantidade }}</td>
+                    <td>{{ item.valorUnitario | currency:'BRL' }}</td>
+                    <td>{{ item.desconto | currency:'BRL' }}</td>
+                    <td>{{ item.valorTotalItem | currency:'BRL' }}</td>
+                    <td *ngIf="pedido.status === 'Criado'">
+                        <button (click)="removerItem(item.id)" class="btn-action btn-delete" title="Remover Item">
+                            <span class="material-symbols-outlined">delete</span>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <!-- TODO: Add form to add new items if status is 'Criado' -->
+    </div>
+
+</div>
+
+<ng-template #loading>
+    <p class="text-center">Carregando detalhes do pedido...</p>
+</ng-template>

@@ -1,0 +1,30 @@
+
+<div class="container">
+    <h1 class="mt-3">{{ isEditMode ? 'Editar Produto' : 'Adicionar Produto' }}</h1>
+
+    <div class="card">
+        <form [formGroup]="produtoForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="descricao" class="form-label">Descrição</label>
+                <input type="text" id="descricao" formControlName="descricao" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="descricaoTecnica" class="form-label">Descrição Técnica</label>
+                <textarea id="descricaoTecnica" formControlName="descricaoTecnica" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="valor" class="form-label">Valor (R$)</label>
+                <input type="number" id="valor" formControlName="valor" class="form-control">
+            </div>
+
+            <div *ngIf="errorMessage" class="alert alert-danger">
+                {{ errorMessage }}
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" [disabled]="produtoForm.invalid">Salvar</button>
+                <a routerLink="/produtos" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>

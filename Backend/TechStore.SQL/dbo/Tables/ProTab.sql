@@ -1,0 +1,13 @@
+﻿-- Tabela de Produtos
+CREATE TABLE ProTab (
+    ProId INT PRIMARY KEY IDENTITY(1,1),
+    ProDesc NVARCHAR(500) NOT NULL,
+    ProDescTec NVARCHAR(MAX),
+    ProVlr DECIMAL(18, 2) NOT NULL,
+    ProDtaCad DATETIME2 NOT NULL DEFAULT GETDATE(),
+    ProDtaEdi DATETIME2,
+    CadUsuId INT NOT NULL,
+    EditUsuId INT,
+    FOREIGN KEY (CadUsuId) REFERENCES UsuTab(UsuId),
+    FOREIGN KEY (EditUsuId) REFERENCES UsuTab(UsuId)
+);
